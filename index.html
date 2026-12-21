@@ -4,146 +4,188 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hair Studio | Demo ASCUA</title>
-
 <style>
 *{box-sizing:border-box}
+:root{
+  --crema:#f1ede4;
+  --negro:#24231f;
+  --dorado:#b69a69;
+  --blanco:#fffdf8;
+}
 body{
   margin:0;
+  background:var(--crema);
+  color:var(--negro);
   font-family:Arial,sans-serif;
-  background:#f5f1eb;
-  color:#292722;
+  line-height:1.6;
+}
+h1,h2,h3{
+  font-family:Georgia,serif;
+  font-weight:normal;
+  line-height:1.15;
 }
 header{
-  background:#24231f;
-  color:white;
+  background:var(--negro);
+  color:var(--crema);
   padding:22px;
   text-align:center;
 }
-header h2{margin:0;letter-spacing:5px}
+.logo{
+  font-family:Georgia,serif;
+  letter-spacing:6px;
+  font-size:22px;
+}
 .hero{
-  min-height:420px;
-  background:#a69a8b;
+  min-height:520px;
+  padding:60px 24px;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   text-align:center;
-  color:white;
-  padding:30px;
+  color:var(--blanco);
+  background:
+    linear-gradient(135deg,#49443d,#817465);
 }
-h1,h2,h3{font-family:Georgia,serif}
-h1{font-size:clamp(42px,8vw,85px);margin:15px 0}
-.hero p{font-size:20px}
+.eyebrow{
+  font-size:12px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(48px,8vw,100px);
+  margin:18px 0;
+}
+.hero p{font-size:19px}
+.linea{
+  width:65px;
+  height:2px;
+  background:var(--dorado);
+  margin:20px auto;
+}
+.btn{
+  display:inline-block;
+  margin-top:18px;
+  padding:13px 28px;
+  border:1px solid var(--crema);
+  color:var(--crema);
+  text-decoration:none;
+  letter-spacing:2px;
+  font-size:12px;
+  text-transform:uppercase;
+}
+.btn:hover{
+  background:var(--crema);
+  color:var(--negro);
+}
 section{
   max-width:1100px;
   margin:auto;
-  padding:65px 24px;
+  padding:70px 24px;
 }
-h2{font-size:36px}
 .center{text-align:center}
-.services{
+h2{font-size:clamp(32px,5vw,48px)}
+.services,.gallery{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
   gap:20px;
 }
 .card{
-  background:white;
-  padding:30px;
-  border-radius:14px;
-  border:1px solid #e0d9ce;
+  background:var(--blanco);
+  border:1px solid #ded5c7;
+  padding:28px;
 }
+.card h3{font-size:24px}
 .photo{
+  min-height:260px;
   background:#ded6ca;
-  border-radius:12px;
-  min-height:220px;
   display:flex;
   align-items:center;
   justify-content:center;
-  color:#655b50;
-  text-align:center;
   padding:20px;
-}
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:15px;
+  text-align:center;
+  color:#655b50;
 }
 .dark{
-  background:#24231f;
-  color:white;
+  background:var(--negro);
+  color:var(--crema);
   text-align:center;
 }
 footer{
+  padding:24px;
   text-align:center;
-  padding:25px;
   font-size:13px;
-  color:#777;
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <h2>HAIR STUDIO</h2>
+  <div class="logo">HAIR STUDIO</div>
 </header>
 
-<div class="hero">
-  <h1>Tu estilo, tu esencia.</h1>
-  <p>Un espacio para cuidar tu imagen.</p>
-</div>
-
-<section class="center">
-  <h2>Sobre el estudio</h2>
-  <p>Un espacio dedicado a la belleza, el cuidado capilar
-  y la atención personalizada.</p>
-</section>
-
-<section>
-  <h2 class="center">Nuestros servicios</h2>
-
-  <div class="services">
-    <div class="card">
-      <h3>Corte y estilismo</h3>
-      <p>Un estilo adaptado a cada persona.</p>
-    </div>
-
-    <div class="card">
-      <h3>Color y balayage</h3>
-      <p>Coloración personalizada y acabados naturales.</p>
-    </div>
-
-    <div class="card">
-      <h3>Tratamientos</h3>
-      <p>Cuidado y bienestar para tu cabello.</p>
-    </div>
-
-    <div class="card">
-      <h3>Peinados</h3>
-      <p>Estilismo para ocasiones especiales.</p>
-    </div>
+<main>
+  <div class="hero">
+    <span class="eyebrow">Estudio de peluquería</span>
+    <div class="linea"></div>
+    <h1>Tu estilo, tu esencia.</h1>
+    <p>Un espacio para cuidar tu imagen.</p>
+    <a class="btn" href="#servicios">Descubrir servicios</a>
   </div>
-</section>
 
-<section>
-  <h2 class="center">Nuestros trabajos</h2>
-
-  <div class="gallery">
-    <div class="photo">Fotografía del salón</div>
-    <div class="photo">Fotografía de un trabajo</div>
-    <div class="photo">Fotografía de un trabajo</div>
-  </div>
-</section>
-
-<div class="dark">
-  <section>
-    <h2>Reserva tu cita</h2>
-    <p>Aquí incorporaremos el sistema de reservas del salón.</p>
+  <section class="center">
+    <span class="eyebrow">Nuestra filosofía</span>
+    <h2>Sobre el estudio</h2>
+    <div class="linea"></div>
+    <p>Un espacio dedicado al cuidado capilar
+    y a la atención personalizada.</p>
   </section>
-</div>
+
+  <section id="servicios">
+    <h2 class="center">Nuestros servicios</h2>
+    <div class="linea"></div>
+    <div class="services">
+      <div class="card">
+        <h3>Corte y estilismo</h3>
+        <p>Un estilo adaptado a cada persona.</p>
+      </div>
+      <div class="card">
+        <h3>Color y balayage</h3>
+        <p>Coloración personalizada y acabados naturales.</p>
+      </div>
+      <div class="card">
+        <h3>Tratamientos</h3>
+        <p>Cuidado y bienestar para tu cabello.</p>
+      </div>
+      <div class="card">
+        <h3>Peinados</h3>
+        <p>Estilismo para ocasiones especiales.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="center">Nuestros trabajos</h2>
+    <div class="linea"></div>
+    <div class="gallery">
+      <div class="photo">Foto del salón</div>
+      <div class="photo">Foto de un trabajo</div>
+      <div class="photo">Foto de un trabajo</div>
+    </div>
+  </section>
+
+  <div class="dark">
+    <section>
+      <span class="eyebrow">Reservas</span>
+      <h2>Reserva tu cita</h2>
+      <div class="linea"></div>
+      <p>Aquí irá el enlace de reservas del salón.</p>
+    </section>
+  </div>
+</main>
 
 <footer>
-  Concepto de demostración · ASCUA Digital Studio
+  Demo de diseño · ASCUA Digital Studio
 </footer>
 
 </body>
